@@ -1663,7 +1663,19 @@ public class LXMRouter {
                     lxm.deliveryAttempts++;
                     lxm.nextDeliveryAttempt = now + DELIVERY_RETRY_WAIT;
                     if (lxm.deliveryAttempts < MAX_DELIVERY_ATTEMPTS) {
-                        if (RNS.hasPath(outboundPropagationNode)) {
+                        byte[] propagationDestinationHash = null;
+                        if (outboundPropagationNode != null) {
+                            RNSIdentity pni = RNS.recallIdentity(outboundPropagationNode);
+                            if (pni != null) {
+                                RNSDestination pnd = RNS.createDestination(pni,
+                                        RNSDestination.OUT, RNSDestination.SINGLE, LXMF.APP_NAME, "propagation");
+                                propagationDestinationHash = pnd != null ? pnd.hash : null;
+                            }
+                        }
+                        boolean identityPath = RNS.hasPath(outboundPropagationNode);
+                        boolean propagationDestPath = propagationDestinationHash != null
+                                && RNS.hasPath(propagationDestinationHash);
+                        if (identityPath || propagationDestPath) {
                             RNS.log("Establishing link to PN " + RNS.prettyhexrep(outboundPropagationNode)
                                     + " for propagation attempt " + lxm.deliveryAttempts, RNS.LOG_DEBUG);
                             RNSIdentity pni = RNS.recallIdentity(outboundPropagationNode);
