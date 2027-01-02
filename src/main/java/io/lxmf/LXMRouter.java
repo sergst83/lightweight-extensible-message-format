@@ -1669,7 +1669,7 @@ public class LXMRouter {
                             if (pni != null) {
                                 RNSDestination pnd = RNS.createDestination(pni,
                                         RNSDestination.OUT, RNSDestination.SINGLE, LXMF.APP_NAME, "propagation");
-                                propagationDestinationHash = pnd != null ? pnd.hash : null;
+                                propagationDestinationHash = pnd != null ? pnd.getHash() : null;
                             }
                         }
                         boolean identityPath = RNS.hasPath(outboundPropagationNode);
